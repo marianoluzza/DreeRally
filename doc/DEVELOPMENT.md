@@ -6,7 +6,9 @@
   SDK.
 - Build **Win32/x86** only: the libraries and the code are not ready for x64.
 - The files of the original Windows release of Death Rally (see the README). `TRX.BPA` in the README
-  stands for the ten tracks, `TR0.BPA` to `TR9.BPA`. `ENDANI0.HAF` is optional.
+  stands for the ten tracks, `TR0.BPA` to `TR9.BPA`. `ENDANI0.HAF`, `msvcr71.dll`, `end.bmp`
+  (the screen shown on exit) and `rmd.bmp` are optional. The installer `DeathRallyWin_10.exe` holds
+  them all; 7-Zip extracts it without running it.
 
 Keep the original files, saves, logs and dumps out of Git: `.gitignore` covers `runtime/`, `logs/`,
 `.local/`, `*.BPA`, `*.HAF`, `*.SG*`, `*.dll` and `*.dmp`.
@@ -35,6 +37,20 @@ never copies saves from the original folder. Without `-Source`, both scripts rea
 Writes `.local/DreeRally.code-workspace` with the detected compiler and stores the asset folder in
 `.local/settings.json`. Ctrl+Shift+B builds Debug; F5 builds, prepares `runtime/` and debugs the
 game in a window.
+
+## Installer
+
+```powershell
+.\scripts\Build-Installer.ps1 -Version 1.0.0
+```
+
+Builds Release and `.local/dist/DreeRally-<version>-setup.exe` with Inno Setup (downloaded once to
+`.local/innosetup`, its signature checked). The installer has no Death Rally data: a page asks for a
+Death Rally installation folder or for `DeathRallyWin_10.exe`, which it extracts with the 7-Zip of the
+build machine (`-SevenZip`, 64-bit), and keeps the files already installed on an update. It installs
+per user (`%LOCALAPPDATA%\Programs\DreeRally`), because the game writes its configuration and saves
+next to the executable, and ships the x86 `vcruntime140.dll` with it. Unattended:
+`setup.exe /VERYSILENT /ASSETS="<folder or DeathRallyWin_10.exe>"`.
 
 ## Diagnostics
 

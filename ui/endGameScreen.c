@@ -30,7 +30,7 @@ int showEndScreen()
   transitionToBlack();
   v0 = SDL_RWFromFile("end.bmp", "rb");
   v1 = SDL_LoadBMP_RW(v0, 1);
-  //end.bmp no viene con los datos de la version Windows: sin esto se cerraba al salir.
+  //end.bmp viene en el instalador de la version Windows, pero puede faltar si se copiaron solo los BPA.
   if ( !v1 )
   {
     diagnosticLog("showEndScreen: no se pudo cargar end.bmp, se omite la pantalla final");

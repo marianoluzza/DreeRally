@@ -2,6 +2,7 @@
 
 Fork de [enriquesomolinos/DreeRally](https://github.com/enriquesomolinos/DreeRally), rama `0.3.x`. Una campaña completa se juega en Windows, en Debug y en Release. Los archivos originales y las partidas quedan fuera de Git.
 
+- Instalador: en [Releases](https://github.com/marianoluzza/DreeRally/releases). Pide los datos del Death Rally original para Windows (gratis): su carpeta o su instalador, `DeathRallyWin_10.exe`.
 - [Roadmap](ROADMAP.md)
 - [Qué se arregló](doc/CHANGELOG.md)
 - [Compilar, probar y diagnosticar en Windows](doc/DEVELOPMENT.md)
