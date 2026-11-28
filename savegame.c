@@ -4,6 +4,8 @@
 #include <string.h>
 #include "savegame.h"
 #include "defs.h"
+#include "drivers.h"
+#include "dr.h"
 #include <SDL_stdinc.h>
 
 void *Str; // idb
@@ -106,3 +108,22 @@ char* getSaveGameName(int savegame) {
 	}
 }
 
+//dr.exe no guarda la racha de victorias (consecutiveWins_456BA8) ni los premios de "sin un
+//rasguno" y "todos destrozados": al cargar seguian con el valor de la sesion (0 al abrir el juego),
+//y una partida guardada con dos victorias seguidas no daba el premio en la tercera. Se guardan en
+//los tres campos del registro del jugador que el original no usa, asi el formato no cambia: dr.exe
+//los ignora y una partida vieja trae 0, que es lo que habia antes.
+void storeSponsorStreaks(void)
+{
+	drivers[driverId].consecutiveWins = consecutiveWins_456BA8;
+	drivers[driverId].noPaintJob = noPaintJob_456BAC;
+	drivers[driverId].allCarsCrash = allCarsCrash_456BB0;
+}
+
+//Despues de copiar drivers[] y driverId desde la partida.
+void restoreSponsorStreaks(void)
+{
+	consecutiveWins_456BA8 = drivers[driverId].consecutiveWins;
+	noPaintJob_456BAC = drivers[driverId].noPaintJob;
+	allCarsCrash_456BB0 = drivers[driverId].allCarsCrash;
+}

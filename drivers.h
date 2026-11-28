@@ -28,9 +28,12 @@ typedef struct Driver {
 	int tire;
 	int armour;
 	int carType;  //offset de 28
-	int unk_460860;
-	int unk_460864;
-	int unk_460868;
+	//dr.exe no usa estos tres campos (unk_460860..68). DreeRally guarda ahi, solo en el registro
+	//del jugador, lo que el original pierde al cargar: la racha de victorias y los dos premios del
+	//patrocinador pendientes (ver storeSponsorStreaks en savegame.c).
+	int consecutiveWins;
+	int noPaintJob;
+	int allCarsCrash;
 	int colour;
 	int money;
 	int loanType;

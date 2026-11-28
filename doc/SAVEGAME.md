@@ -15,7 +15,9 @@ python tools/savegame.py set runtime/DR.SG2 name="Light Gaby" money=5000
 
 `DR.SGn` is slot `n` of the menu. `DR.SG7` is also the quick save slot ("Quicksave Slot"). Every
 file is 2179 bytes (0x883) long and holds a header and the `drivers[]` table copied as it is in
-memory. Nothing else is stored: not the black market, the races on offer or the sponsor streaks.
+memory. Nothing else is stored: not the black market, the races on offer or the sponsor quests.
+DreeRally also keeps the win streak and the two pending sponsor bonuses in three fields of the
+player's record that `dr.exe` never uses, so the size and layout are the same.
 
 | Bytes | Size | Content |
 | --- | --- | --- |
@@ -52,9 +54,9 @@ table starts at 0x460840).
 | 20 | 0x460854 | `tire` | Tire level, 0 to `cars[carType].tireUpgrades` |
 | 24 | 0x460858 | `armour` | Armour level, 0 to `cars[carType].armourUpgrades` |
 | 28 | 0x46085C | `carType` | 0 Vagabond, 1 Dervish, 2 Sentinel, 3 Shrieker, 4 Wraith, 5 Deliverator |
-| 32 | 0x460860 | `unk_460860` | Never accessed by `dr.exe`; always 0 |
-| 36 | 0x460864 | `unk_460864` | Never accessed by `dr.exe`; always 0 |
-| 40 | 0x460868 | `unk_460868` | Never accessed by `dr.exe`; always 0 |
+| 32 | 0x460860 | `consecutiveWins` | Never accessed by `dr.exe` (always 0). DreeRally, player only: races won in a row, 0 to 2 (`consecutiveWins_456BA8`; the third gives the sponsor bonus) |
+| 36 | 0x460864 | `noPaintJob` | Never accessed by `dr.exe` (always 0). DreeRally, player only: 1 if the "no paint job" bonus is pending (`noPaintJob_456BAC`) |
+| 40 | 0x460868 | `allCarsCrash` | Never accessed by `dr.exe` (always 0). DreeRally, player only: 1 if the "all cars crashed" bonus is pending (`allCarsCrash_456BB0`) |
 | 44 | 0x46086C | `colour` | Player: index in `COPPER.PAL` (also the position of the licence slider). Rival: index in `CARCOL.PAL`, the same as its name |
 | 48 | 0x460870 | `money` | Money. A new game starts with 495 |
 | 52 | 0x460874 | `loanType` | Player: −1 without a loan, 0 to 4 for the loan taken (`LoanType`). Rivals: 0, unused |

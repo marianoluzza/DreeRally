@@ -43,9 +43,6 @@ Cambian el comportamiento del original, así que van después del PR y en commit
 - **Joystick.** Conexión en caliente (SDL 1.2 lo abre una vez al arrancar) y mando apagado (el eje
   queda en un extremo y las pantallas que esperan una tecla avanzan solas). Más botones: hoy solo se
   leen los 0 a 3; mapear hombros, gatillos y pad digital.
-- **Racha de victorias entre partidas.** `consecutiveWins_456BA8` no se guarda y al cargar vuelve a 0.
-  Guardarla en uno de los campos sin uso del registro del jugador (`unk_460860..68`), sin cambiar el
-  formato; lo mismo para `noPaintJob` y `allCarsCrash`.
 - **Capturas en PNG**, con fecha en el nombre y una por pulsación (hoy PCX, una por cuadro mientras
   F6 sigue apretada, hasta 100 por carpeta).
 - **Todos los circuitos en cualquier dificultad**, quizás como opción.

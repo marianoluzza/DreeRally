@@ -12974,6 +12974,7 @@ signed int autoLoadSave()
       v19 = v4;
       memcpy((char *)Str + 4, "Quicksave Slot", strlen("Quicksave Slot"));
       //byte_460840 es drivers[] en el original; aqui es una global suelta que el juego no usa.
+      storeSponsorStreaks();
       memcpy((char *)Str + 19, drivers, 0x870u);
       v8 = 1;
       while ( 1 )
@@ -13023,6 +13024,7 @@ signed int autoLoadSave()
 	  configuration.difficulty = *((BYTE *)Str + 3);
       memcpy(drivers, (char *)Str + 19, 0x870u);
       free(Str);
+      restoreSponsorStreaks();
       v15 = drivers[driverId].spikes;
       v16 = drivers[driverId].rocket;
       v17 = drivers[driverId].sabotage;

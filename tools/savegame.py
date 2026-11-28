@@ -24,7 +24,7 @@ DRIVER_SIZE = 108
 
 # Campos de Driver (drivers.h) despues del nombre de 12 bytes, todos int32 little endian.
 FIELDS = [
-    "damage", "engine", "tire", "armour", "carType", "unk_460860", "unk_460864", "unk_460868",
+    "damage", "engine", "tire", "armour", "carType", "consecutiveWins", "noPaintJob", "allCarsCrash",
     "colour", "money", "loanType", "loanRaces", "carMoneyCost", "face", "points", "rank",
     "racesWon", "totalRaces", "lastRaceIncome", "totalIncome", "mines", "spikes", "rocket", "sabotage",
 ]
