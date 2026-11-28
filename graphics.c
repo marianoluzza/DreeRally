@@ -17,9 +17,11 @@ void *screenBuffer;
 //claro y blanco. El selector avanza de a 2: las posiciones 248, 250, 252 y 254; los impares copian
 //al par anterior. El color del jugador sale de esta tabla en la licencia, la tienda, los menus
 //y la carrera, y el guardado solo tiene el indice.
+//El auto se pinta con una rampa del 10 % del color al color y de ahi al blanco (sub_418B00): con
+//negro puro la mitad oscura queda toda en 0 y el auto pierde el volumen. Por eso el negro es 10.
 static void addGreysToCopperPalette(void)
 {
-  static const unsigned char greys[4] = { 0, 21, 42, 63 };
+  static const unsigned char greys[4] = { 10, 21, 42, 63 };
   unsigned char *palette = (unsigned char *)graphicsGeneral.copperPal;
   int i;
 
