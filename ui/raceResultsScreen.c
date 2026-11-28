@@ -23,6 +23,27 @@ int waitCounter2_456BE4 = 0; // weak
 
 char aSuburbia[9] = "Suburbia"; // weak  OJO: se indexa como tabla de 15 bytes en multiplayer.c y prevRaceScreen.c; ver circuits[] en circuit.c
 
+//Mejora propia: la licencia admite 11 letras y el recuadro del nombre en el ranking (pnameBpk,
+//101 px desde x=61) deja ~94 px desde x=66. La fuente mediana avanza 9 px por letra: 11 letras
+//miden 99 y la ultima pisa el borde. Con 11 o mas se dibujan a 8 px (88), sin tocar el arte.
+static void drawRankingName(const char *name, int screenPosition)
+{
+  unsigned char spacing[sizeof(unk_445928)];
+  size_t i;
+
+  if (strlen(name) <= 10)
+  {
+    drawTextWithFont((int)graphicsGeneral.fmed1aBpk, (int)&unk_445928, name, screenPosition);
+    return;
+  }
+  memcpy(spacing, unk_445928, sizeof(spacing));
+  //[0] y [1] son el ancho y el alto del glifo; desde [2] (caracter 32) van los avances.
+  for (i = 2; i < sizeof(spacing); i++)
+    if (spacing[i] > 8)
+      spacing[i] = 8;
+  drawTextWithFont((int)graphicsGeneral.fmed1aBpk, (int)spacing, name, screenPosition);
+}
+
 //----- (00425980) --------------------------------------------------------
 int   writeDriverList(int a1)
 {
@@ -98,7 +119,7 @@ int v14 = 0;
 		  strcpy(DstBuf, drivers[indexDriver].name);
 		  _strupr(DstBuf);
 		  
-		  drawTextWithFont((int)graphicsGeneral.fmed1aBpk, (int)&unk_445928, DstBuf, v2 + 57026);
+		  drawRankingName(DstBuf, v2 + 57026);
 		 
 		  memset(DstBuf, 0, 20);
 		  

@@ -46,7 +46,7 @@ table starts at 0x460840).
 
 | Offset | Address | Field | Values |
 | --- | --- | --- | --- |
-| 0 | 0x460840 | `name` | 12 bytes, zero-terminated. The licence takes 10 letters and stores the name in lower case with a capital initial. Rivals are in upper case |
+| 0 | 0x460840 | `name` | 12 bytes, zero-terminated. The licence takes 11 letters (10 in `dr.exe`) and stores the name in lower case with a capital initial. Rivals are in upper case |
 | 12 | 0x46084C | `damage` | Car damage, 0 to 100 |
 | 16 | 0x460850 | `engine` | Engine level, 0 to `cars[carType].engineUpgrades` |
 | 20 | 0x460854 | `tire` | Tire level, 0 to `cars[carType].tireUpgrades` |
