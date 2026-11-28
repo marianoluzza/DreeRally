@@ -46,9 +46,6 @@ Cambian el comportamiento del original, así que van después del PR y en commit
 - **Racha de victorias entre partidas.** `consecutiveWins_456BA8` no se guarda y al cargar vuelve a 0.
   Guardarla en uno de los campos sin uso del registro del jugador (`unk_460860..68`), sin cambiar el
   formato; lo mismo para `noPaintJob` y `allCarsCrash`.
-- **Grises, blanco y negro para el auto del jugador.** `COPPER.PAL` no tiene grises; pisar en memoria
-  los índices 248–254 después de `extractFromBpa("copper.pal")`. Cuidado con `sub_418B00`, que tiñe
-  los menús con ese color: probar un gris muy oscuro.
 - **Capturas en PNG**, con fecha en el nombre y una por pulsación (hoy PCX, una por cuadro mientras
   F6 sigue apretada, hasta 100 por carpeta).
 - **Todos los circuitos en cualquier dificultad**, quizás como opción.

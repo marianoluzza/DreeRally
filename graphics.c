@@ -2,6 +2,7 @@
 #include "asset/bpaUtil.h"
 #include "dr.h"
 #include <stdlib.h>
+#include <string.h>
 int textureTemp[0xFFFFFu]; // weak
 
 GraphicsGeneral graphicsGeneral;
@@ -10,6 +11,21 @@ Graphics2 graphics2;
 Graphics4 graphics4;
 
 void *screenBuffer;
+
+//Mejora propia: COPPER.PAL es una rueda de 256 tonos saturados (valores de 0 a 63) y no tiene
+//grises. Su final (248..255) repite casi el rojo del 0, asi que ahi van negro, gris oscuro, gris
+//claro y blanco. El selector avanza de a 2: las posiciones 248, 250, 252 y 254; los impares copian
+//al par anterior. El color del jugador sale de esta tabla en la licencia, la tienda, los menus
+//y la carrera, y el guardado solo tiene el indice.
+static void addGreysToCopperPalette(void)
+{
+  static const unsigned char greys[4] = { 0, 21, 42, 63 };
+  unsigned char *palette = (unsigned char *)graphicsGeneral.copperPal;
+  int i;
+
+  for (i = 0; i < 8; i++)
+    memset(palette + 3 * (248 + i), greys[i / 2], 3);
+}
 
 //----- (00419F80) --------------------------------------------------------
 void freeMemoryGraphics2()
@@ -335,6 +351,7 @@ void loadGraphics1()
 	extractFromBpa("MENU.BPA", textureTemp, "facexx.bpk");
 	copyImageToBuffer((int)textureTemp, graphicsGeneral.facexxBpk);
 	extractFromBpa("MENU.BPA", graphicsGeneral.copperPal, "copper.pal");
+	addGreysToCopperPalette();
 	extractFromBpa("MENU.BPA", graphicsGeneral.carcolPal, "carcol.pal");
 	extractFromBpa("MENU.BPA", textureTemp, "corn3a.bpk");
 	copyImageToBuffer((int)textureTemp, graphicsGeneral.corn3aBpk);
