@@ -173,6 +173,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ResourceCompile Include="DreeRally.rc" />
     <ClCompile Include="asset\bpaUtil.c" />
     <ClCompile Include="asset\haf.c" />
     <ClCompile Include="mod\mod.c" />
@@ -191,6 +192,7 @@
       <FunctionLevelLinking Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</FunctionLevelLinking>
     </ClCompile>
     <ClCompile Include="diagnostics.c" />
+    <ClCompile Include="windowIcon.c" />
     <ClCompile Include="drivers.c" />
     <ClCompile Include="graphics.c" />
     <ClCompile Include="imageUtil.c" />
@@ -243,6 +245,7 @@
     <ClInclude Include="doc.h" />
     <ClInclude Include="dr.h" />
     <ClInclude Include="diagnostics.h" />
+    <ClInclude Include="windowIcon.h" />
     <ClInclude Include="drivers.h" />
     <ClInclude Include="graphics.h" />
     <ClInclude Include="imageUtil.h" />

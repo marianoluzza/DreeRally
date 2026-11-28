@@ -106,6 +106,8 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="diagnostics.c" />
+    <ClCompile Include="windowIcon.c" />
+    <ResourceCompile Include="DreeRally.rc" />
     <ClCompile Include="drivers.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -256,6 +258,7 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="diagnostics.h" />
+    <ClInclude Include="windowIcon.h" />
     <ClInclude Include="drivers.h">
       <Filter>Header Files</Filter>
     </ClInclude>

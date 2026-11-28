@@ -18,6 +18,7 @@
 *.bin
 dr.cfg
 *.haf
+DR.ICO
 
 # User-specif
 ic files

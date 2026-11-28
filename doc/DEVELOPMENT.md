@@ -7,11 +7,12 @@
 - Build **Win32/x86** only: the libraries and the code are not ready for x64.
 - The files of the original Windows release of Death Rally (see the README). `TRX.BPA` in the README
   stands for the ten tracks, `TR0.BPA` to `TR9.BPA`. `ENDANI0.HAF`, `msvcr71.dll`, `end.bmp`
-  (the screen shown on exit) and `rmd.bmp` are optional. The installer `DeathRallyWin_10.exe` holds
+  (the screen shown on exit), `rmd.bmp` and `DR.ICO` (the icon of the window and the shortcuts) are
+  optional. The installer `DeathRallyWin_10.exe` holds
   them all; 7-Zip extracts it without running it.
 
 Keep the original files, saves, logs and dumps out of Git: `.gitignore` covers `runtime/`, `logs/`,
-`.local/`, `*.BPA`, `*.HAF`, `*.SG*`, `*.dll` and `*.dmp`.
+`.local/`, `*.BPA`, `*.HAF`, `*.SG*`, `DR.ICO`, `*.dll` and `*.dmp`.
 
 ## Build and run
 
@@ -51,6 +52,18 @@ build machine (`-SevenZip`, 64-bit), and keeps the files already installed on an
 per user (`%LOCALAPPDATA%\Programs\DreeRally`), because the game writes its configuration and saves
 next to the executable, and ships the x86 `vcruntime140.dll` with it. Unattended:
 `setup.exe /VERYSILENT /ASSETS="<folder or DeathRallyWin_10.exe>"`.
+
+The executable and the setup have their own icon, `installer/DreeRally.ico`, because the original
+`DR.ICO` cannot be distributed. It is rendered from the 3D scenes in `showcase/` (three.js):
+
+```powershell
+cd showcase; npm install
+npm run capture -- icon-large,icon-small 2048
+python scripts/makeIco.py out/sketches ..\installer\DreeRally.ico
+```
+
+`npm run dev` opens the scenes in the browser (`?p=icon-large`). From 16 to 24 px the icon is only the
+letters; from 32 px it also has the gatling.
 
 ## Diagnostics
 

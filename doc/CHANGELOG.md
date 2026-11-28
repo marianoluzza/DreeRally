@@ -57,6 +57,7 @@ Sound
 
 Other
 - F6 screenshots write valid PCX files. Mods (`-mod=`) no longer crash.
+- The window and the shortcuts show the original icon, read from `DR.ICO`.
 - Build: compiler warnings are on (`/W3`) with a gate for dangerous ones
   (`scripts/Check-Warnings.ps1`); Release uses `NDEBUG` and a single CRT.
 - Windows scripts to build, prepare the runtime folder, run with crash dumps and run the palette

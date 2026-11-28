@@ -28,7 +28,8 @@ AppSupportURL=https://github.com/marianoluzza/DreeRally/issues
 PrivilegesRequired=lowest
 DefaultDirName={autopf}\DreeRally
 DisableProgramGroupPage=yes
-UninstallDisplayIcon={app}\DreeRally.exe
+SetupIconFile=DreeRally.ico
+UninstallDisplayIcon={code:GameIcon}
 OutputDir={#Root}\.local\dist
 OutputBaseFilename=DreeRally-{#AppVersion}-setup
 Compression=lzma2/max
@@ -105,12 +106,13 @@ Source: "{code:AssetDir}\ENDANI0.HAF"; DestDir: "{app}"; Flags: external ignorev
 Source: "{code:AssetDir}\msvcr71.dll"; DestDir: "{app}"; Flags: external ignoreversion skipifsourcedoesntexist; Check: CopyAssets
 Source: "{code:AssetDir}\end.bmp"; DestDir: "{app}"; Flags: external ignoreversion skipifsourcedoesntexist; Check: CopyAssets
 Source: "{code:AssetDir}\rmd.bmp"; DestDir: "{app}"; Flags: external ignoreversion skipifsourcedoesntexist; Check: CopyAssets
+Source: "{code:AssetDir}\DR.ICO"; DestDir: "{app}"; Flags: external ignoreversion skipifsourcedoesntexist; Check: CopyAssets
 Source: "{code:AssetDir}\license.txt"; DestDir: "{app}\licenses"; DestName: "Death Rally.txt"; Flags: external ignoreversion skipifsourcedoesntexist; Check: CopyAssets
 
 [Icons]
-Name: "{autoprograms}\DreeRally"; Filename: "{app}\DreeRally.exe"; Parameters: "-window"; WorkingDir: "{app}"
-Name: "{autoprograms}\{cm:FullScreen}"; Filename: "{app}\DreeRally.exe"; WorkingDir: "{app}"
-Name: "{autodesktop}\DreeRally"; Filename: "{app}\DreeRally.exe"; Parameters: "-window"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autoprograms}\DreeRally"; Filename: "{app}\DreeRally.exe"; Parameters: "-window"; WorkingDir: "{app}"; IconFilename: "{code:GameIcon}"
+Name: "{autoprograms}\{cm:FullScreen}"; Filename: "{app}\DreeRally.exe"; WorkingDir: "{app}"; IconFilename: "{code:GameIcon}"
+Name: "{autodesktop}\DreeRally"; Filename: "{app}\DreeRally.exe"; Parameters: "-window"; WorkingDir: "{app}"; IconFilename: "{code:GameIcon}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\DreeRally.exe"; Parameters: "-window"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,DreeRally}"; Flags: postinstall nowait skipifsilent
@@ -329,6 +331,14 @@ begin
   end;
 end;
 
+// The original icon comes with the original data; without it, the one of the executable.
+function GameIcon(Param: String): String;
+begin
+  Result := ExpandConstant('{app}\DR.ICO');
+  if not FileExists(Result) then
+    Result := ExpandConstant('{app}\DreeRally.exe');
+end;
+
 function InitializeSetup: Boolean;
 begin
   AddFile(RequiredFiles, 'ENGINE.BPA');
@@ -353,6 +363,7 @@ begin
   AddFile(OptionalFiles, 'msvcr71.dll');
   AddFile(OptionalFiles, 'end.bmp');
   AddFile(OptionalFiles, 'rmd.bmp');
+  AddFile(OptionalFiles, 'DR.ICO');
   AddFile(OptionalFiles, 'license.txt');
   Result := True;
 end;

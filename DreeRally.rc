@@ -1,0 +1,2 @@
+// SDL looks for this name to give the window its icon.
+SDL_app ICON "installer\\DreeRally.ico"

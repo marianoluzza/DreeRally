@@ -54,6 +54,7 @@
 #include "race/lightSystem.h"
 #include "dr.h"
 #include "diagnostics.h"
+#include "windowIcon.h"
 #include "ui/util/keyNames.h"
 
 // La fisica del coche puede producir NaN o infinito (divisiones por cero en la capacidad
@@ -15025,7 +15026,7 @@ void   SetVideoMode(int fullScreen)
 	screenSurface = SDL_SetVideoMode(640, 480, 32, flagsNoGL);
 
   }
-
+  setWindowIcon();
 }
 
 //----- (0043B580) --------------------------------------------------------
