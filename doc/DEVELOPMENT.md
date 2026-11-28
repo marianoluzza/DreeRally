@@ -83,6 +83,7 @@ Environment variables to reach a situation without playing up to it:
 | `DREERALLY_FORCE_EVENTS=1` | One popup per race, cycling hitman, drugs and sabotage |
 | `DREERALLY_FORCE_MUSHROOM=1` | Every small power-up is a mushroom |
 | `DREERALLY_FORCE_OPPONENT_LIFE=40` | Rivals start the race with that much life (%), which is stored in their record |
+| `DREERALLY_FORCE_OPPONENT="BOGUS BILL"` | That rival runs every easy race, in the last grid place that is not the player's (the race selection screen still shows the drawn rivals) |
 | `DREERALLY_FORCE_ENDING=1` | Plays the ending once after loading or creating a game; writes the Hall of Fame to `dr.cfg` |
 
 ## Checks
