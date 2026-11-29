@@ -8,6 +8,12 @@ La v1 está lista: una campaña completa se juega en Windows, en Debug y en Rele
 nueva hasta ganarle al Adversary, sin cierres y con la memoria estable. Casi todo lo corregido eran
 errores de la traducción del decompilado, cotejados con el `dr.exe` 1.0 de Windows.
 
+La v1.1 suma, como mejoras propias: nombre de 11 letras, negro, grises y blanco para el auto, la racha
+de victorias guardada en la partida y el rescate de un rival trabado o perdido fuera de la pista
+([docs/tareas/ia-trabada.md](docs/tareas/ia-trabada.md)). Trae también tres arreglos que fueron al
+PR #41 de upstream: el nombre en mayúsculas en la carrera, la fila de más del buffer de la carrera y
+los triángulos de luz.
+
 - Qué se arregló: [doc/CHANGELOG.md](doc/CHANGELOG.md).
 - Compilar, probar, diagnosticar y trampas del decompilado: [doc/DEVELOPMENT.md](doc/DEVELOPMENT.md).
 - Formato de las partidas: [doc/SAVEGAME.md](doc/SAVEGAME.md).

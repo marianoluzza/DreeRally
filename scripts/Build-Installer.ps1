@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$Version = '1.0.0',
+    [string]$Version = '1.1.0',
     [switch]$SkipBuild,
     # 64-bit 7-Zip whose 7z.exe/7z.dll the installer uses to extract DeathRallyWin_10.exe.
     [string]$SevenZip = (Join-Path $env:ProgramFiles '7-Zip')
