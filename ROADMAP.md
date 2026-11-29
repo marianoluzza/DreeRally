@@ -37,9 +37,6 @@ Cambian el comportamiento del original, así que van después del PR y en commit
   el monitor a 640×480 y en uno ancho se ve estirada. En la v1 está desactivado (`dr.c`, `SDL_KEYUP`);
   vuelve cuando la pantalla completa respete el 4:3 (franjas o fondo a los costados). Escalado y
   relación de aspecto de la ventana.
-- **IA trabada contra una pared.** De frente a un borde sigue acelerando hasta que otro coche la
-  empuja; el modo de retroceso (`dword_4A7E80`) nunca se activa, tampoco en `dr.exe`. Por ejemplo,
-  marcha atrás girando tras unos segundos sin avanzar.
 - **Joystick.** Conexión en caliente (SDL 1.2 lo abre una vez al arrancar) y mando apagado (el eje
   queda en un extremo y las pantallas que esperan una tecla avanzan solas). Más botones: hoy solo se
   leen los 0 a 3; mapear hombros, gatillos y pad digital.
