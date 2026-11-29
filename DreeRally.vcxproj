@@ -198,6 +198,7 @@
     <ClCompile Include="imageUtil.c" />
     <ClCompile Include="multiplayer\multiplayer.c" />
     <ClCompile Include="race\endFlag.c" />
+    <ClCompile Include="race\aiRecovery.c" />
     <ClCompile Include="race\leftBar.c" />
     <ClCompile Include="race\lightSystem.c" />
     <ClCompile Include="race\pedestrian.c" />
@@ -250,6 +251,7 @@
     <ClInclude Include="graphics.h" />
     <ClInclude Include="imageUtil.h" />
     <ClInclude Include="race\endFlag.h" />
+    <ClInclude Include="race\aiRecovery.h" />
     <ClInclude Include="race\leftBar.h" />
     <ClInclude Include="race\lightSystem.h" />
     <ClInclude Include="race\pedestrian.h" />

@@ -5,7 +5,7 @@
 ; Unattended: setup.exe /VERYSILENT /ASSETS="<folder or DeathRallyWin_10.exe>"
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.1.0"
 #endif
 #ifndef SevenZipDir
   #define SevenZipDir "C:\Program Files\7-Zip"

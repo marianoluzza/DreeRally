@@ -148,7 +148,9 @@ int   licenseScreen(int useWeapons_mal)
   v17 = drivers[driverId].name;
   memcpy(v61, v17, sizeof(drivers[driverId].name));
   *v17 = 0;
-  if ( !readKeyboard(v17, 173, 208, (int)&unk_4455B0_2, 0xAu, 300, 0, 1, 1) )
+  //El original admite 10 letras (0x434800 le pasa 10 a readKeyboard). name mide 12 bytes en drivers[], en
+  //raceParticipant y en el salón de la fama: 11 letras y el cero entran sin cambiar el guardado.
+  if ( !readKeyboard(v17, 173, 208, (int)&unk_4455B0_2, 0xBu, 300, 0, 1, 1) )
   {
     loadMenuSoundEffect(1u, 25, 0, configuration.effectsVolume, dword_445194);
     memcpy(drivers[driverId].name, v61, sizeof(drivers[driverId].name));

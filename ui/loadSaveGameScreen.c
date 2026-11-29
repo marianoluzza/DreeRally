@@ -163,6 +163,7 @@ signed int loadGame()
   configuration.difficulty = *((BYTE *)Str + 3);
   memcpy(drivers, (char *)Str + 19, 0x870u);
   free(Str);
+  restoreSponsorStreaks();
   v16 = drivers[driverId].spikes;
   v17 = drivers[driverId].rocket;
   minesAvailable_45EFF0 = drivers[driverId].mines != 8;
@@ -301,6 +302,7 @@ __int16 savegameWithName()
       while ( v14 < strlen(v27) );
     }
 
+    storeSponsorStreaks();
     memcpy((char *)Str + 19, drivers, 0x870u);
     v17 = 1;
     while ( 1 )

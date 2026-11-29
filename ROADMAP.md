@@ -8,6 +8,12 @@ La v1 está lista: una campaña completa se juega en Windows, en Debug y en Rele
 nueva hasta ganarle al Adversary, sin cierres y con la memoria estable. Casi todo lo corregido eran
 errores de la traducción del decompilado, cotejados con el `dr.exe` 1.0 de Windows.
 
+La v1.1 suma, como mejoras propias: nombre de 11 letras, negro, grises y blanco para el auto, la racha
+de victorias guardada en la partida y el rescate de un rival trabado o perdido fuera de la pista
+([docs/tareas/ia-trabada.md](docs/tareas/ia-trabada.md)). Trae también tres arreglos que fueron al
+PR #41 de upstream: el nombre en mayúsculas en la carrera, la fila de más del buffer de la carrera y
+los triángulos de luz.
+
 - Qué se arregló: [doc/CHANGELOG.md](doc/CHANGELOG.md).
 - Compilar, probar, diagnosticar y trampas del decompilado: [doc/DEVELOPMENT.md](doc/DEVELOPMENT.md).
 - Formato de las partidas: [doc/SAVEGAME.md](doc/SAVEGAME.md).
@@ -37,20 +43,9 @@ Cambian el comportamiento del original, así que van después del PR y en commit
   el monitor a 640×480 y en uno ancho se ve estirada. En la v1 está desactivado (`dr.c`, `SDL_KEYUP`);
   vuelve cuando la pantalla completa respete el 4:3 (franjas o fondo a los costados). Escalado y
   relación de aspecto de la ventana.
-- **IA trabada contra una pared.** De frente a un borde sigue acelerando hasta que otro coche la
-  empuja; el modo de retroceso (`dword_4A7E80`) nunca se activa, tampoco en `dr.exe`. Por ejemplo,
-  marcha atrás girando tras unos segundos sin avanzar.
 - **Joystick.** Conexión en caliente (SDL 1.2 lo abre una vez al arrancar) y mando apagado (el eje
   queda en un extremo y las pantallas que esperan una tecla avanzan solas). Más botones: hoy solo se
   leen los 0 a 3; mapear hombros, gatillos y pad digital.
-- **Racha de victorias entre partidas.** `consecutiveWins_456BA8` no se guarda y al cargar vuelve a 0.
-  Guardarla en uno de los campos sin uso del registro del jugador (`unk_460860..68`), sin cambiar el
-  formato; lo mismo para `noPaintJob` y `allCarsCrash`.
-- **Nombre del piloto de 11 letras.** La licencia limita a 10, pero `name` mide 12 bytes en todas
-  partes. Más de 11 cambia el formato del guardado.
-- **Grises, blanco y negro para el auto del jugador.** `COPPER.PAL` no tiene grises; pisar en memoria
-  los índices 248–254 después de `extractFromBpa("copper.pal")`. Cuidado con `sub_418B00`, que tiñe
-  los menús con ese color: probar un gris muy oscuro.
 - **Capturas en PNG**, con fecha en el nombre y una por pulsación (hoy PCX, una por cuadro mientras
   F6 sigue apretada, hasta 100 por carpeta).
 - **Todos los circuitos en cualquier dificultad**, quizás como opción.

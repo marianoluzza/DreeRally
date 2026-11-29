@@ -29,6 +29,7 @@
 #include "race/3dSystem.h"
 #include "race/leftBar.h"
 #include "race/endFlag.h"
+#include "race/aiRecovery.h"
 #include "i18n/i18n.h"
 
 #include "i18n/i18n.h"
@@ -6176,6 +6177,8 @@ LABEL_97:
     }
     while ( v77 < numberOfParticipants_508D24 );
   }
+  //DreeRally: si el rival lleva unos segundos sin avanzar de zona, race/aiRecovery.c lo saca.
+  aiRecoveryUpdate(currentDriverSelectedIndex_503518);
   //si estas cerca random y pitido
   if ( raceParticipantIngame[v0].dword_4A7E88 == 70 )
   {
@@ -10653,6 +10656,7 @@ if ( isCircuitReversed_456AA8 )
   
    diagnosticLog("load step: initRaceValues_409A90");
    initRaceValues_409A90();
+   aiRecoveryInit();
   
  
    //SOUND_KUPLA y demas
@@ -12974,6 +12978,7 @@ signed int autoLoadSave()
       v19 = v4;
       memcpy((char *)Str + 4, "Quicksave Slot", strlen("Quicksave Slot"));
       //byte_460840 es drivers[] en el original; aqui es una global suelta que el juego no usa.
+      storeSponsorStreaks();
       memcpy((char *)Str + 19, drivers, 0x870u);
       v8 = 1;
       while ( 1 )
@@ -13023,6 +13028,7 @@ signed int autoLoadSave()
 	  configuration.difficulty = *((BYTE *)Str + 3);
       memcpy(drivers, (char *)Str + 19, 0x870u);
       free(Str);
+      restoreSponsorStreaks();
       v15 = drivers[driverId].spikes;
       v16 = drivers[driverId].rocket;
       v17 = drivers[driverId].sabotage;

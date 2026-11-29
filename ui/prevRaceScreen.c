@@ -830,7 +830,30 @@ LABEL_44:
 	raceIdParticipants[2] = v49;
 	raceIdParticipants[3] = v50;*/
 
-	
+	//Prueba: DREERALLY_FORCE_OPPONENT="BOGUS BILL" mete a ese rival en la carrera facil, en el
+	//ultimo lugar de la grilla que no sea el jugador. drivers[] se reordena por puntos, asi que
+	//se busca por nombre.
+	if ( selectedRaceId == 0 && v23 != 3 && getenv("DREERALLY_FORCE_OPPONENT") )
+	{
+		const char *forcedName = getenv("DREERALLY_FORCE_OPPONENT");
+		int forced = -1;
+		int slot;
+		int k;
+		for ( k = 0; k < 20; k++ )
+			if ( k != driverId && !_stricmp(drivers[k].name, forcedName) )
+				forced = k;
+		for ( slot = 0; forced >= 0 && slot < 4; slot++ )
+			if ( racePositions[selectedRaceId][slot] == forced )
+				forced = -1;
+		for ( slot = 3; forced >= 0 && slot >= 0; slot-- )
+			if ( racePositions[selectedRaceId][slot] != driverId )
+			{
+				diagnosticLog("prueba: %s reemplaza a %s en la carrera facil", drivers[forced].name, drivers[racePositions[selectedRaceId][slot]].name);
+				racePositions[selectedRaceId][slot] = forced;
+				break;
+			}
+	}
+
 	raceIdParticipants[0] = racePositions[selectedRaceId][0];
 	
 	raceIdParticipants[1] = racePositions[selectedRaceId][1];

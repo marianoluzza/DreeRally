@@ -237,6 +237,9 @@
     <ClCompile Include="race\endFlag.c">
       <Filter>Source Files\race</Filter>
     </ClCompile>
+    <ClCompile Include="race\aiRecovery.c">
+      <Filter>Source Files\race</Filter>
+    </ClCompile>
     <ClCompile Include="race\leftBar.c">
       <Filter>Source Files\race</Filter>
     </ClCompile>
@@ -407,6 +410,9 @@
       <Filter>Header Files\ui\util</Filter>
     </ClInclude>
     <ClInclude Include="race\endFlag.h">
+      <Filter>Header Files\race</Filter>
+    </ClInclude>
+    <ClInclude Include="race\aiRecovery.h">
       <Filter>Header Files\race</Filter>
     </ClInclude>
     <ClInclude Include="race\leftBar.h">

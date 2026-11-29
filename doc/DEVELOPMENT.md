@@ -83,7 +83,9 @@ Environment variables to reach a situation without playing up to it:
 | `DREERALLY_FORCE_EVENTS=1` | One popup per race, cycling hitman, drugs and sabotage |
 | `DREERALLY_FORCE_MUSHROOM=1` | Every small power-up is a mushroom |
 | `DREERALLY_FORCE_OPPONENT_LIFE=40` | Rivals start the race with that much life (%), which is stored in their record |
+| `DREERALLY_FORCE_OPPONENT="BOGUS BILL"` | That rival runs every easy race, in the last grid place that is not the player's (the race selection screen still shows the drawn rivals) |
 | `DREERALLY_FORCE_ENDING=1` | Plays the ending once after loading or creating a game; writes the Hall of Fame to `dr.cfg` |
+| `DREERALLY_FORCE_AI_BACKWARDS=1` | The first rival starts the race facing backwards, to try the recovery of a stuck or lost rival (`race/aiRecovery.c`, logged as `ia: rescate`) |
 
 ## Checks
 
@@ -93,6 +95,8 @@ Environment variables to reach a situation without playing up to it:
   `-UpdateBaseline` rewrites the baseline after fixing old warnings.
 - `scripts\Test-RacePalette.ps1` builds and runs `tests/race_palette_test.c` (palette and race smoke
   routines) without the game.
+- `scripts\Test-LightTriangle.ps1` builds and runs `tests/light_triangle_test.c`: the triangle filler
+  shared by headlights, track shadows and the 3D objects must light the same pixels in any vertex order.
 
 ## The original executable as reference
 
